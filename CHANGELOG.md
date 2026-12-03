@@ -11,6 +11,16 @@ work.
 
 ## [Unreleased]
 
+### Changed
+
+- The passkey-tpm pin moves to `brrrassica/passkey-tpm` tag `v0.1.0-brrr3`
+  (commit `898a39d`), retaking the bugfix backports after the `brrr2` tag was
+  used by the `qa/upstream-picks` branch. `brrr3` carries the same Firefox
+  `allowList`/stale-prompt fix plus TPM recovery after a cleared or replaced
+  TPM, the single-instance tray fix and a VM test tolerance fix. The
+  documentation now describes the fork as this project's intentionally
+  separate upstream.
+
 ## [0.1.7] — 2026-11-22
 
 ### Changed
