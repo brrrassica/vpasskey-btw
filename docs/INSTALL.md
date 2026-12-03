@@ -91,13 +91,28 @@ environment variables from its user service:
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `PASSKEY_PROMPT` | `auto` | `auto`, `polkit`, `notification`, or `terminal`. `native` is reserved for the not-yet-built full-screen overlay and falls back. |
-| `PASSKEY_UV_TIMEOUT_SECS` | `60` | Overall user-verification deadline shared with the broker. The agent adds 15 s of headroom for the D-Bus call. |
+| `PASSKEY_PROMPT` | `auto` | `auto`, `polkit`, `notification`, or `terminal`. `native` is reserved for the not-yet-built full-screen overlay and falls back. Read only by the agent's user service. |
+| `PASSKEY_UV_TIMEOUT_SECS` | `60` | Overall user-verification deadline. Enforced by the broker's system service, so it must be set there; the agent's user service also reads it and adds 15 s of headroom for the D-Bus call. |
 
 `auto` prefers polkit, then a notification, then the terminal. An unavailable
 explicit choice falls back the same way instead of failing the operation. Up to
 three mismatches are retried, 500 ms apart, and cancelling in the browser stops
 the retries.
+
+The two variables live in different units. `PASSKEY_PROMPT` only needs a
+`systemctl --user` drop-in for `passkey-tpm-agent.service`. The deadline itself
+is enforced by the broker's system service, so `PASSKEY_UV_TIMEOUT_SECS` must
+also be set there, or the compiled default of 60 s applies and the agent just
+waits longer:
+
+```sh
+sudo systemctl edit passkey-tpm-uvd
+```
+
+```ini
+[Service]
+Environment=PASSKEY_UV_TIMEOUT_SECS=120
+```
 
 ## Where things are installed
 

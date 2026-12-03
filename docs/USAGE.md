@@ -45,7 +45,12 @@ falls back.
 
 A mismatch is retried up to three times, 500 ms apart. The whole request expires
 after 60 seconds by default; set `PASSKEY_UV_TIMEOUT_SECS` for a different
-deadline. Cancelling in the browser stops the prompt and any retry in progress.
+deadline. The broker's system service enforces the deadline, so set the variable
+there (`sudo systemctl edit passkey-tpm-uvd` with
+`Environment=PASSKEY_UV_TIMEOUT_SECS=120` under `[Service]`); setting it only on
+the agent's user service has no effect on the fingerprint window. See
+[Fingerprint prompt configuration](INSTALL.md#fingerprint-prompt-configuration).
+Cancelling in the browser stops the prompt and any retry in progress.
 
 Check what this session will use:
 
