@@ -6,21 +6,27 @@ people's excellent work. Please support and star the upstream projects.
 
 ## The authenticator
 
-**[passkey-tpm](https://github.com/dangerousplay/passkey-tpm)** by **Davi
-Henrique ([@dangerousplay](https://github.com/dangerousplay))**.
+**[passkey-tpm](https://github.com/brrrassica/passkey-tpm)** — this project's
+upstream is the `brrrassica` fork, an *intentionally separate* continuation of
+the original **[dangerousplay/passkey-tpm](https://github.com/dangerousplay/passkey-tpm)**
+by **Davi Henrique ([@dangerousplay](https://github.com/dangerousplay))**.
 
 - License: MIT OR Apache-2.0
-- It implements the TPM-backed virtual security key, the broker/agent split, the
-  CTAP2 logic, the fprintd user verification, and the packaging files.
+- The original author implemented the TPM-backed virtual security key, the
+  broker/agent split, the CTAP2 logic, the fprintd user verification, and the
+  packaging files. The fork keeps those on a deliberately lighter stack, adds
+  its own features (configurable prompt backends, UV timeouts), and
+  cherry-picks worthwhile upstream bugfixes without absorbing the rest.
 - This project pins it through `versions.env`, currently the
-  [`brrrassica` fork](https://github.com/brrrassica/passkey-tpm) tag
-  `v0.1.0-brrr2` (`d8acb31`). That tag carries the local patch series and a
-  cherry-pick of upstream's Firefox `allowList`/stale-prompt fix.
+  [`brrrassica/passkey-tpm`](https://github.com/brrrassica/passkey-tpm) tag
+  `v0.1.0-brrr3` (`898a39d`). That tag carries the local patch series and
+  cherry-picks of upstream fixes (Firefox `allowList`/stale prompts, TPM
+  recovery after a cleared or replaced TPM, single-instance tray).
 
 Report bugs in the pinned fork against
 [`brrrassica/passkey-tpm`](https://github.com/brrrassica/passkey-tpm/issues);
-report problems that also reproduce with the
-[`dangerousplay` upstream](https://github.com/dangerousplay/passkey-tpm/issues)
+report problems that also reproduce with the original
+[`dangerousplay` project](https://github.com/dangerousplay/passkey-tpm/issues)
 there.
 
 ## Local patches

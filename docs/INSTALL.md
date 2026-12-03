@@ -42,9 +42,9 @@ The installer will:
 5. Create the `passkey-tpm` service account and load the `uhid` kernel module.
 6. Start the per-user session service.
 
-The current pin is `passkey-tpm v0.1.0-brrr2` from
+The current pin is `passkey-tpm v0.1.0-brrr3` from
 [`brrrassica/passkey-tpm`](https://github.com/brrrassica/passkey-tpm)
-(commit `d8acb31`). Keep the
+(commit `898a39d`). Keep the
 wrapper's `versions.env` as the source of truth rather than editing
 `install.sh`. For development, `PASSKEY_TPM_REPO`, `PASSKEY_TPM_REF`, and
 `PASSKEY_TPM_COMMIT` can override the pin; a custom ref without a matching
