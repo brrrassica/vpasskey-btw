@@ -96,7 +96,7 @@ if (( SHOW_VERSION )); then
 	exit 0
 fi
 
-# REF is normally a version tag like v0.1.0-brrr3; strip the leading v for
+# REF is normally a version tag like v0.1.0-brrr4; strip the leading v for
 # comparing with `passkey-tpm version`.
 TARGET_VERSION="${REF#v}"
 
@@ -273,7 +273,10 @@ patch_marker() {
 				"$SRC/crates/core/src/ctap2/make_credential.rs"
 			;;
 		0005-*)
-			grep -q 'empty allowList means' \
+			# brrr4 reworked this file and deliberately dropped the old
+			# empty-allowList fallback, so the original marker string is gone.
+			# Match the resident/discoverable lookup that the patch covers.
+			grep -q 'discoverable credentials (most recent first)' \
 				"$SRC/crates/core/src/ctap2/get_assertion.rs"
 			;;
 		0006-*)

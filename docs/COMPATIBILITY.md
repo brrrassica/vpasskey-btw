@@ -6,9 +6,9 @@
 - Lenovo ThinkPad E14 Gen 4, TPM 2.0, Goodix 550A fingerprint reader.
 - Chrome 156 and Chromium 156 (native Arch packages).
 - `passkey-tpm` 0.1.0-brrr1 when the matrix below was last exercised. The
-  current pin is `0.1.0-brrr3`, which adds the Firefox `allowList`/stale-prompt
-  fix, TPM recovery, and the single-instance tray, but has not been re-run
-  through this full matrix.
+  current pin is `0.1.0-brrr4`, which adds the Firefox `allowList`/stale-prompt
+  fix, TPM recovery, the single-instance tray, zbus 6, and handle-ID/PIN-retry
+  fixes, but has not been re-run through this full matrix.
 
 ## Site matrix
 

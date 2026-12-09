@@ -90,12 +90,12 @@ A step-by-step guide, including optional PIN setup and local testing, is in
 
 ## Status and compatibility
 
-`vpasskey-btw` 0.1.7 is a halfway development release on the way to 0.2.0.
+`vpasskey-btw` 0.1.8 is a halfway development release on the way to 0.2.0.
 It adds the polkit fingerprint prompt, retries, a configurable verification
 timeout, and safer installers. `develop` pins the QA fork tag
-`passkey-tpm v0.1.0-brrr3` (`898a39d`), which carries the local patch series and
+`passkey-tpm v0.1.0-brrr4` (`4925c37`), which carries the local patch series and
 the cherry-picked upstream fixes (Firefox `allowList`/stale prompts, TPM
-recovery, single-instance tray). See
+recovery, single-instance tray, zbus 6, handle-ID and PIN-retry fixes). See
 [CHANGELOG.md](CHANGELOG.md) for the full list.
 
 Verified on the reference Omarchy machine in Chrome and Chromium:

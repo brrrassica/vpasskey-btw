@@ -11,15 +11,24 @@ work.
 
 ## [Unreleased]
 
+## [0.1.8] — 2026-12-09
+
 ### Changed
 
-- The passkey-tpm pin moves to `brrrassica/passkey-tpm` tag `v0.1.0-brrr3`
-  (commit `898a39d`), retaking the bugfix backports after the `brrr2` tag was
-  used by the `qa/upstream-picks` branch. `brrr3` carries the same Firefox
-  `allowList`/stale-prompt fix plus TPM recovery after a cleared or replaced
-  TPM, the single-instance tray fix and a VM test tolerance fix. The
-  documentation now describes the fork as this project's intentionally
-  separate upstream.
+- The passkey-tpm pin moves to `brrrassica/passkey-tpm` tag `v0.1.0-brrr4`
+  (commit `4925c37`), two patch tags past the released `brrr2`. `brrr4`
+  carries the Firefox `allowList`/stale-prompt fix, TPM recovery after a
+  cleared or replaced TPM, the single-instance tray fix, the zbus 6 migration,
+  canonical wire-format key comparison, short handle IDs for discoverable
+  credentials, verified handle-ID selection, `PinRetries`-typed PIN retry
+  accounting, and clickable presence prompts that close when stale. The
+  documentation describes the fork as this project's intentionally separate
+  upstream.
+- Adopted `brrr4`'s fail-closed handling of an empty `allowList`: it no longer
+  falls through to discoverable credentials. WebAuthn clients omit the list
+  for discoverable flows, so an empty one is treated as a malformed request.
+  The 0005 patch marker now tracks the resident/discoverable lookup instead of
+  the removed fallback comment.
 
 ## [0.1.7] — 2026-11-22
 

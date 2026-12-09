@@ -19,9 +19,10 @@ by **Davi Henrique ([@dangerousplay](https://github.com/dangerousplay))**.
   cherry-picks worthwhile upstream bugfixes without absorbing the rest.
 - This project pins it through `versions.env`, currently the
   [`brrrassica/passkey-tpm`](https://github.com/brrrassica/passkey-tpm) tag
-  `v0.1.0-brrr3` (`898a39d`). That tag carries the local patch series and
+  `v0.1.0-brrr4` (`4925c37`). That tag carries the local patch series and
   cherry-picks of upstream fixes (Firefox `allowList`/stale prompts, TPM
-  recovery after a cleared or replaced TPM, single-instance tray).
+  recovery after a cleared or replaced TPM, single-instance tray, zbus 6,
+  handle-ID and PIN-retry fixes).
 
 Report bugs in the pinned fork against
 [`brrrassica/passkey-tpm`](https://github.com/brrrassica/passkey-tpm/issues);
