@@ -8,7 +8,7 @@ upstream pin from [`versions.env`](../versions.env):
 3. Commit the result in the checkout so the next install's dirty-tree guard still sees a
    clean working tree. The files here, not that local commit, are the source of truth.
 
-The pin is `brrrassica/passkey-tpm v0.1.0-brrr3` (see
+The pin is `brrrassica/passkey-tpm v0.1.0-brrr4` (see
 [`versions.env`](../versions.env)). That fork tag already carries the local
 series and the cherry-picked upstream Firefox/prompt fix, so every marker below
 is present and `install.sh` skips all seven patches on the default pin. The

@@ -225,8 +225,7 @@ collect_browsers() {
 capture_trace() {
 	section "CTAP trace capture (${TRACE_SECONDS}s)"
 	if ! have journalctl; then
-		printf '(journalctl not installed; cannot capture a trace)\n'
-		return
+		die "journalctl not installed; cannot capture trace"
 	fi
 
 	printf 'Start your passkey operation now; capture runs for %ss...\n' "$TRACE_SECONDS" >&2

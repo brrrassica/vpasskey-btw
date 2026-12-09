@@ -96,7 +96,7 @@ if (( SHOW_VERSION )); then
 	exit 0
 fi
 
-# REF is normally a version tag like v0.1.0-brrr3; strip the leading v for
+# REF is normally a version tag like v0.1.0-brrr4; strip the leading v for
 # comparing with `passkey-tpm version`.
 TARGET_VERSION="${REF#v}"
 
@@ -273,7 +273,10 @@ patch_marker() {
 				"$SRC/crates/core/src/ctap2/make_credential.rs"
 			;;
 		0005-*)
-			grep -q 'empty allowList means' \
+			# brrr4 reworked this file and deliberately dropped the old
+			# empty-allowList fallback, so the original marker string is gone.
+			# Match the resident/discoverable lookup that the patch covers.
+			grep -q 'discoverable credentials (most recent first)' \
 				"$SRC/crates/core/src/ctap2/get_assertion.rs"
 			;;
 		0006-*)
@@ -447,7 +450,7 @@ fi
 # The contract: every managed file exists, is root-owned, and has no ACLs. The
 # staging tree belongs to the invoking user, so any named ACL or foreign owner
 # here means the install is not trustworthy.
-for dest in "${BIN_FILES[@]}" "${CONF_FILES[@]}"; do
+for dest in "${STAGED_FILES[@]}"; do
 	[[ -f "$dest" ]] || die "expected file was not installed: $dest"
 	[[ "$(stat -c '%u:%g' "$dest")" == "0:0" ]] || die "$dest is not root-owned"
 done
@@ -457,10 +460,10 @@ if command -v setfacl >/dev/null 2>&1; then
 	sudo setfacl -b -- "${STAGED_FILES[@]}"
 fi
 if command -v getfacl >/dev/null 2>&1; then
-	if sudo getfacl -pR "${TREE_PATHS[@]}" 2>/dev/null | grep -Eq '^((default:)?user:[^:]+:)'; then
+	if sudo getfacl -pR "${TREE_PATHS[@]}" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
 		die "installed tree still carries a named ACL entry; refusing to continue"
 	fi
-	if sudo getfacl -p -- "${STAGED_FILES[@]}" 2>/dev/null | grep -Eq '^((default:)?user:[^:]+:)'; then
+	if sudo getfacl -p -- "${STAGED_FILES[@]}" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
 		die "installed files still carry a named ACL entry; refusing to continue"
 	fi
 	log "Verified: installed files have no named ACL entries"
