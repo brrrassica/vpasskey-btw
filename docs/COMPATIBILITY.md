@@ -10,6 +10,25 @@
   fix, TPM recovery, the single-instance tray, zbus 6, and handle-ID/PIN-retry
   fixes, but has not been re-run through this full matrix.
 
+### Second machine: Dynabook Portégé X40-J
+
+- Omarchy 4.5, TPM 2.0, Synaptics Tudor Match-In-Sensor (`06cb:00d4`).
+- The sensor is not supported by stock `libfprint`; it works via
+  [dynabook-x40j-fprintd](https://github.com/brrrassica/dynabook-x40j-fprintd)
+  (forked `libfprint` + patched `fprintd`, installed into `/usr/local`).
+  Install order on this machine: fprintd repo first (sensor + enroll +
+  PAM), then this project.
+- `./verify.sh` passes: broker (`passkey-tpm-uvd`) and session agent
+  active, polkit prompt backend selected (`pam_fprintd.so` present in
+  `/etc/pam.d/polkit-1`), virtual key visible via `fido2-token -L`.
+- The broker service is socket/D-Bus activated (`multi-user.target`
+  enablement is optional but recommended; without it the first passkey
+  request pays the cold-start cost).
+- Note: `passkey-doctor.sh` reports `fprintd not found` unless the
+  `fprintd-*` CLIs are on PATH — on this machine they live in
+  `/usr/local/bin` (symlinked into `/usr/bin`, see the fprintd repo's
+  lock-screen notes).
+
 ## Site matrix
 
 | Site | Registration | Authentication | Notes |

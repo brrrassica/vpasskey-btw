@@ -10,7 +10,14 @@ your **fingerprint** approves each login.
 No USB dongle. No browser extension. No cloud account.
 
 > Built for **Omarchy / Arch Linux**. Verified on a Lenovo ThinkPad E14 Gen 4
-> (AMD) with a Goodix 550A fingerprint sensor.
+> (AMD) with a Goodix 550A fingerprint sensor, and on a **Toshiba Dynabook
+> Portégé X40-J** with the Synaptics Tudor Match-In-Sensor (`06cb:00d4`) —
+> the latter needs
+> [dynabook-x40j-fprintd](https://github.com/brrrassica/dynabook-x40j-fprintd)
+> to make the sensor work at all; that laptop's full biometric stack
+> (fingerprint + IR face via
+> [dynabook-x40j-howdy](https://github.com/brrrassica/dynabook-x40j-howdy)
+> + this passkey authenticator) is described in that repo's docs.
 
 ## Why this exists
 

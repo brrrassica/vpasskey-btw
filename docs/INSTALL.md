@@ -14,6 +14,13 @@ You need:
   fprintd-enroll             # enrol one if the list is empty
   ```
 
+  On the Dynabook Portégé X40-J this prerequisite is provided by
+  [dynabook-x40j-fprintd](https://github.com/brrrassica/dynabook-x40j-fprintd)
+  — the `06cb:00d4` SecurePad needs that repo's forked `libfprint`/`fprintd`;
+  stock packages do not support it. That repo's docs also cover the lock
+  screen and the combined fingerprint + face + password flow with
+  [dynabook-x40j-howdy](https://github.com/brrrassica/dynabook-x40j-howdy).
+
 - **systemd, D-Bus and polkit** — standard on Arch and Omarchy.
 - A **native** browser. Snap and Flatpak browsers are sandboxed away from the
   device, so use the distro packages.
