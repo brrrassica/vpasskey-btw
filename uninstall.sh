@@ -74,7 +74,8 @@ purge:   $([[ "$PURGE" == "1" ]] && echo yes || echo no)
 
 Would stop and disable passkey-tpm-agent, and stop passkey-tpm-uvd.
 Would remove /usr/lib/passkey-tpm, /usr/bin/passkey-tpm,
-/usr/bin/passkey-tpm-tray, /etc/xdg/autostart/passkey-tpm-tray.desktop, and
+/usr/bin/passkey-tpm-tray, /etc/xdg/autostart/passkey-tpm-tray.desktop, the
+/usr/share/doc/passkey-tpm and /usr/share/licenses/passkey-tpm trees, and
 the installed systemd, D-Bus, polkit, udev, sysusers, and modules-load files.
 EOF
 	if (( PURGE )); then

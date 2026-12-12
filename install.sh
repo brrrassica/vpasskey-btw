@@ -390,7 +390,10 @@ CHECK_TARGETS="$ROOT/scripts/check-install-targets.sh"
 # Never create a directory under an untrusted chain. Check the nearest existing
 # ancestor of each missing parent first; only then create the whole chain as
 # root-owned. This happens before the snapshot so the install still proves it
-# changed no existing shared directory.
+# changed no existing shared directory. Created parents are tracked so the ACL
+# contract below covers them too: each inherits the default ACL of the nearest
+# existing ancestor.
+CREATED_PARENTS=()
 for dest in "${STAGED_FILES[@]}"; do
 	[[ "$dest" == /usr/* ]] && continue
 	parent="$(dirname -- "$dest")"
@@ -402,6 +405,15 @@ for dest in "${STAGED_FILES[@]}"; do
 	if ! "$CHECK_TARGETS" --quiet "$ancestor/.vpasskey-check"; then
 		die "refusing to create $parent under an untrusted directory: $ancestor"
 	fi
+	# `install -d` creates the whole missing chain, so record every component
+	# between the trusted ancestor and the parent, not just the leaf parent:
+	# each inherits the ancestor's default ACL and must be covered by the ACL
+	# contract below.
+	component="$parent"
+	while [[ "$component" != "$ancestor" ]]; do
+		CREATED_PARENTS+=("$component")
+		component="$(dirname -- "$component")"
+	done
 	sudo install -d -o root -g root -m 0755 "$parent"
 done
 
@@ -458,6 +470,9 @@ done
 if command -v setfacl >/dev/null 2>&1; then
 	sudo setfacl -bR "${TREE_PATHS[@]}"
 	sudo setfacl -b -- "${STAGED_FILES[@]}"
+	if (( ${#CREATED_PARENTS[@]} > 0 )); then
+		sudo setfacl -b -- "${CREATED_PARENTS[@]}"
+	fi
 fi
 if command -v getfacl >/dev/null 2>&1; then
 	if sudo getfacl -pR "${TREE_PATHS[@]}" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
@@ -465,6 +480,10 @@ if command -v getfacl >/dev/null 2>&1; then
 	fi
 	if sudo getfacl -p -- "${STAGED_FILES[@]}" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
 		die "installed files still carry a named ACL entry; refusing to continue"
+	fi
+	if (( ${#CREATED_PARENTS[@]} > 0 )) \
+		&& sudo getfacl -p -- "${CREATED_PARENTS[@]}" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
+		die "created parent directories still carry a named ACL entry; refusing to continue"
 	fi
 	log "Verified: installed files have no named ACL entries"
 fi
@@ -498,6 +517,21 @@ INSTALL_STATE="$(install_state)"
 printf '%s\n' "$INSTALL_STATE" | sudo tee "$INSTALL_STAMP" >/dev/null
 sudo chown root:root "$INSTALL_STAMP"
 sudo chmod 0644 "$INSTALL_STAMP"
+
+# The stamp is written after the contract block above, so give it the same
+# strip-and-verify treatment here: a default ACL inherited from the install
+# tree would otherwise go undetected while the install reports success.
+if command -v setfacl >/dev/null 2>&1; then
+	sudo setfacl -b -- "$INSTALL_STAMP"
+fi
+[[ -f "$INSTALL_STAMP" ]] || die "install state stamp was not written: $INSTALL_STAMP"
+if [[ "$(sudo stat -c '%u:%g' "$INSTALL_STAMP")" != "0:0" ]]; then
+	die "$INSTALL_STAMP is not owned by root:root; refusing to continue"
+fi
+if command -v getfacl >/dev/null 2>&1 \
+	&& sudo getfacl -p -- "$INSTALL_STAMP" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
+	die "$INSTALL_STAMP still carries a named ACL entry; refusing to continue"
+fi
 
 sleep 1
 log "Result"
