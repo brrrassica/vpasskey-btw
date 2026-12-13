@@ -59,6 +59,30 @@ if [[ -f "$VERSIONS_FILE" ]]; then
 	WRAPPER_VERSION="${VPASSKEY_VERSION:-unknown}"
 fi
 
+# The complete removal set. The dry-run preview prints these same arrays, so
+# the preview cannot drift from what a real uninstall deletes.
+REMOVE_TREES=(
+	/usr/lib/passkey-tpm
+	/usr/share/doc/passkey-tpm
+	/usr/share/licenses/passkey-tpm
+)
+REMOVE_BIN_FILES=(
+	/usr/bin/passkey-tpm
+	/usr/bin/passkey-tpm-tray
+)
+REMOVE_CONF_FILES=(
+	/etc/xdg/autostart/passkey-tpm-tray.desktop
+	/usr/lib/systemd/system/passkey-tpm-uvd.service
+	/usr/lib/systemd/user/passkey-tpm-agent.service
+	/usr/share/dbus-1/system.d/io.github.dangerousplay.PasskeyTpm1.conf
+	/usr/share/dbus-1/system-services/io.github.dangerousplay.PasskeyTpm1.service
+	/usr/share/polkit-1/rules.d/50-passkey-tpm-fprintd.rules
+	/usr/share/polkit-1/actions/io.github.dangerousplay.PasskeyTpm1.policy
+	/usr/lib/udev/rules.d/70-passkey-tpm-uhid.rules
+	/usr/lib/modules-load.d/passkey-tpm.conf
+	/usr/lib/sysusers.d/passkey-tpm.conf
+)
+
 if (( SHOW_VERSION )); then
 	printf 'vpasskey-btw %s\n' "$WRAPPER_VERSION"
 	exit 0
@@ -73,9 +97,8 @@ wrapper: vpasskey-btw $WRAPPER_VERSION
 purge:   $([[ "$PURGE" == "1" ]] && echo yes || echo no)
 
 Would stop and disable passkey-tpm-agent, and stop passkey-tpm-uvd.
-Would remove /usr/lib/passkey-tpm, /usr/bin/passkey-tpm,
-/usr/bin/passkey-tpm-tray, /etc/xdg/autostart/passkey-tpm-tray.desktop, and
-the installed systemd, D-Bus, polkit, udev, sysusers, and modules-load files.
+Would remove:
+$(printf '  %s\n' "${REMOVE_TREES[@]}" "${REMOVE_BIN_FILES[@]}" "${REMOVE_CONF_FILES[@]}")
 EOF
 	if (( PURGE )); then
 		echo "Would purge /var/lib/passkey-tpm and the passkey-tpm user/group."
@@ -114,35 +137,11 @@ log "Removing installed files"
 # effort, as documented, so every removal failure is tolerated (and silenced,
 # like the stop commands) while the uninstall continues.
 if (( FORCE )); then
-	ignore_missing sudo rm -rf /usr/lib/passkey-tpm
-	ignore_missing sudo rm -f /usr/bin/passkey-tpm /usr/bin/passkey-tpm-tray
-	ignore_missing sudo rm -f \
-		/etc/xdg/autostart/passkey-tpm-tray.desktop \
-		/usr/lib/systemd/system/passkey-tpm-uvd.service \
-		/usr/lib/systemd/user/passkey-tpm-agent.service \
-		/usr/share/dbus-1/system.d/io.github.dangerousplay.PasskeyTpm1.conf \
-		/usr/share/dbus-1/system-services/io.github.dangerousplay.PasskeyTpm1.service \
-		/usr/share/polkit-1/rules.d/50-passkey-tpm-fprintd.rules \
-		/usr/share/polkit-1/actions/io.github.dangerousplay.PasskeyTpm1.policy \
-		/usr/lib/udev/rules.d/70-passkey-tpm-uhid.rules \
-		/usr/lib/modules-load.d/passkey-tpm.conf \
-		/usr/lib/sysusers.d/passkey-tpm.conf
-	ignore_missing sudo rm -rf /usr/share/doc/passkey-tpm /usr/share/licenses/passkey-tpm
+	ignore_missing sudo rm -rf "${REMOVE_TREES[@]}"
+	ignore_missing sudo rm -f "${REMOVE_BIN_FILES[@]}" "${REMOVE_CONF_FILES[@]}"
 else
-	sudo rm -rf /usr/lib/passkey-tpm
-	sudo rm -f /usr/bin/passkey-tpm /usr/bin/passkey-tpm-tray
-	sudo rm -f \
-		/etc/xdg/autostart/passkey-tpm-tray.desktop \
-		/usr/lib/systemd/system/passkey-tpm-uvd.service \
-		/usr/lib/systemd/user/passkey-tpm-agent.service \
-		/usr/share/dbus-1/system.d/io.github.dangerousplay.PasskeyTpm1.conf \
-		/usr/share/dbus-1/system-services/io.github.dangerousplay.PasskeyTpm1.service \
-		/usr/share/polkit-1/rules.d/50-passkey-tpm-fprintd.rules \
-		/usr/share/polkit-1/actions/io.github.dangerousplay.PasskeyTpm1.policy \
-		/usr/lib/udev/rules.d/70-passkey-tpm-uhid.rules \
-		/usr/lib/modules-load.d/passkey-tpm.conf \
-		/usr/lib/sysusers.d/passkey-tpm.conf
-	sudo rm -rf /usr/share/doc/passkey-tpm /usr/share/licenses/passkey-tpm
+	sudo rm -rf "${REMOVE_TREES[@]}"
+	sudo rm -f "${REMOVE_BIN_FILES[@]}" "${REMOVE_CONF_FILES[@]}"
 fi
 
 if [[ "$PURGE" == "1" ]]; then

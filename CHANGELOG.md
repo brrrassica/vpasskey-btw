@@ -11,6 +11,19 @@ work.
 
 ## [Unreleased]
 
+### Fixed
+
+- `uninstall.sh --dry-run` now prints the complete removal set, including
+  `/usr/share/doc/passkey-tpm` and `/usr/share/licenses/passkey-tpm`. The
+  preview and the real removal share one set of arrays, so they cannot drift
+  apart again (#46).
+- `install.sh` now applies and verifies the ACL contract on the parent
+  directories it creates for missing non-`/usr` destinations, not just on the
+  staged files and project trees (#44).
+- `install.sh` now verifies the `install-state` stamp it writes after the
+  contract block: the file must exist, be `root:root`-owned, and carry no named
+  ACL entry (#45).
+
 ## [0.1.8] — 2026-12-09
 
 ### Changed

@@ -391,6 +391,7 @@ CHECK_TARGETS="$ROOT/scripts/check-install-targets.sh"
 # ancestor of each missing parent first; only then create the whole chain as
 # root-owned. This happens before the snapshot so the install still proves it
 # changed no existing shared directory.
+CREATED_PARENTS=()
 for dest in "${STAGED_FILES[@]}"; do
 	[[ "$dest" == /usr/* ]] && continue
 	parent="$(dirname -- "$dest")"
@@ -402,7 +403,16 @@ for dest in "${STAGED_FILES[@]}"; do
 	if ! "$CHECK_TARGETS" --quiet "$ancestor/.vpasskey-check"; then
 		die "refusing to create $parent under an untrusted directory: $ancestor"
 	fi
+	# install -d creates every missing level, so record the whole chain (not
+	# just $parent) for the ACL strip/verify below.
+	missing=()
+	path="$parent"
+	while [[ "$path" != "$ancestor" ]]; do
+		missing=("$path" "${missing[@]}")
+		path="$(dirname -- "$path")"
+	done
 	sudo install -d -o root -g root -m 0755 "$parent"
+	CREATED_PARENTS+=("${missing[@]}")
 done
 
 # Everything outside the project's own trees goes into shared directories; those
@@ -458,6 +468,9 @@ done
 if command -v setfacl >/dev/null 2>&1; then
 	sudo setfacl -bR "${TREE_PATHS[@]}"
 	sudo setfacl -b -- "${STAGED_FILES[@]}"
+	if (( ${#CREATED_PARENTS[@]} > 0 )); then
+		sudo setfacl -b -- "${CREATED_PARENTS[@]}"
+	fi
 fi
 if command -v getfacl >/dev/null 2>&1; then
 	if sudo getfacl -pR "${TREE_PATHS[@]}" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
@@ -465,6 +478,10 @@ if command -v getfacl >/dev/null 2>&1; then
 	fi
 	if sudo getfacl -p -- "${STAGED_FILES[@]}" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
 		die "installed files still carry a named ACL entry; refusing to continue"
+	fi
+	if (( ${#CREATED_PARENTS[@]} > 0 )) \
+		&& sudo getfacl -p -- "${CREATED_PARENTS[@]}" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
+		die "created parent directories still carry a named ACL entry; refusing to continue"
 	fi
 	log "Verified: installed files have no named ACL entries"
 fi
@@ -498,6 +515,19 @@ INSTALL_STATE="$(install_state)"
 printf '%s\n' "$INSTALL_STATE" | sudo tee "$INSTALL_STAMP" >/dev/null
 sudo chown root:root "$INSTALL_STAMP"
 sudo chmod 0644 "$INSTALL_STAMP"
+
+# The stamp is a managed file too, but it is written after the contract block
+# above (so a failed install leaves no stamp for the retry fast path), so apply
+# the same rules here: it must exist, be root-owned, and carry no named ACL.
+[[ -f "$INSTALL_STAMP" ]] || die "expected install stamp was not written: $INSTALL_STAMP"
+[[ "$(stat -c '%u:%g' "$INSTALL_STAMP")" == "0:0" ]] || die "$INSTALL_STAMP is not root-owned"
+if command -v setfacl >/dev/null 2>&1; then
+	sudo setfacl -b -- "$INSTALL_STAMP"
+fi
+if command -v getfacl >/dev/null 2>&1 \
+	&& sudo getfacl -p -- "$INSTALL_STAMP" 2>/dev/null | grep -Eq '^((default:)?(user|group):[^:]+:)'; then
+	die "install stamp carries a named ACL entry; refusing to continue"
+fi
 
 sleep 1
 log "Result"
