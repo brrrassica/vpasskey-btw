@@ -55,8 +55,9 @@ The record header starts with `Status: trace captured, classification pending`:
 the script writes the record only after the doctor trace succeeded. If the
 doctor exits with a non-zero status, the script reports "Evidence incomplete"
 and exits without writing a record for that run. A failed `--redact` of the
-DevTools options export leaves the options section with an explicit failure
-marker and makes the script exit non-zero after writing the record.
+DevTools options export omits the options section from the record (with an
+explicit note) and makes the script exit non-zero without printing the
+"Evidence written" summary.
 
 ## Field summary
 
