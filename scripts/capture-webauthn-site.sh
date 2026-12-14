@@ -199,12 +199,14 @@ REDACT_STATUS=0
 	printf 'Source: DevTools WebAuthn panel export. Replace this section with the\n'
 	printf 'field summary from `docs/CAPTURE-PROTOCOL.md`.\n\n'
 	if [[ -n "$OPTIONS_FILE" ]]; then
-		printf '```json\n'
-		"$DOCTOR" --redact "$OPTIONS_FILE" || REDACT_STATUS=$?
+		# Capture instead of streaming: if redaction fails midway, no
+		# partially redacted options reach the record.
+		OPTIONS_JSON=$("$DOCTOR" --redact "$OPTIONS_FILE") || REDACT_STATUS=$?
 		if (( REDACT_STATUS != 0 )); then
-			printf '(redaction failed with status %s; options section is incomplete)\n' "$REDACT_STATUS"
+			printf 'options section omitted: redaction failed\n'
+		else
+			printf '```json\n%s\n```\n' "$OPTIONS_JSON"
 		fi
-		printf '```\n'
 	else
 		printf '```json\n{}\n```\n'
 	fi
@@ -232,21 +234,25 @@ REDACT_STATUS=0
 	printf 'request-policy mismatch / browser UI limitation / not reproduced.\n\n'
 	printf 'Classification:\n\nReasoning:\n\n'
 	printf '## Evidence files\n\n'
-	printf -- '- `.options.json`: %s\n' "${OPTIONS_FILE:+attached above}"
+	if (( REDACT_STATUS != 0 )); then
+		printf -- '- `.options.json`: omitted (redaction failed)\n'
+	else
+		printf -- '- `.options.json`: %s\n' "${OPTIONS_FILE:+attached above}"
+	fi
 	printf -- '- `.device-log.txt`: TODO\n'
 	printf -- '- `.doctor.txt`: %s\n' "$(basename "$DOCTOR_OUT")"
 } >"$RECORD" || die "cannot write $RECORD"
+
+if (( REDACT_STATUS != 0 )); then
+	printf '\nEvidence incomplete: redacting %s failed with status %s; the\n' "$OPTIONS_FILE" "$REDACT_STATUS" >&2
+	printf 'options section was omitted from %s.\n' "$RECORD" >&2
+	exit "$REDACT_STATUS"
+fi
 
 printf '\nEvidence written:\n'
 printf '  %s\n' "$RECORD"
 printf '  %s\n' "$DOCTOR_OUT"
 printf '\nNext: add the DevTools options export and chrome://device-log excerpt, then fill\n'
 printf 'in the field summary and classification. See docs/CAPTURE-PROTOCOL.md.\n'
-
-if (( REDACT_STATUS != 0 )); then
-	printf '\nEvidence incomplete: redacting %s failed with status %s; the\n' "$OPTIONS_FILE" "$REDACT_STATUS" >&2
-	printf 'options section in %s is marked incomplete.\n' "$RECORD" >&2
-	exit "$REDACT_STATUS"
-fi
 
 exit 0

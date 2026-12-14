@@ -229,7 +229,7 @@ capture_trace() {
 	fi
 
 	printf 'Start your passkey operation now; capture runs for %ss...\n' "$TRACE_SECONDS" >&2
-	WORK_DIR=$(mktemp -d)
+	WORK_DIR=$(mktemp -d) || die "mktemp failed; cannot capture trace"
 	local pids=() pid
 	timeout "$TRACE_SECONDS" journalctl --user -u passkey-tpm-agent -f -n 0 --no-pager \
 		> "$WORK_DIR/agent.log" 2>&1 &
