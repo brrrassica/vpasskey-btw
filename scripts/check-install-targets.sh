@@ -82,7 +82,9 @@ state_of() {
 	local dir
 	while IFS= read -r dir; do
 		if [[ -d "$dir" ]]; then
-			stat -c '%u %g %a %n' -- "$dir"
+			# -L: `[[ -d ]]` follows symlinks, so report the target
+			# directory's metadata, not the symlink node (always 777).
+			stat -Lc '%u %g %a %n' -- "$dir"
 		else
 			printf 'missing missing missing %s\n' "$dir"
 		fi
@@ -110,7 +112,7 @@ check)
 			bad=1
 			continue
 		fi
-		read -r uid gid mode < <(stat -c '%u %g %a' -- "$dir")
+		read -r uid gid mode < <(stat -Lc '%u %g %a' -- "$dir")
 		if [[ "$uid" != "0" || "$gid" != "0" ]]; then
 			printf '%s is owned by uid %s gid %s, expected root:root\n' \
 				"$dir" "$uid" "$gid" >&2
