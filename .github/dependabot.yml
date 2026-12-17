@@ -3,80 +3,80 @@ updates:
   - package-ecosystem: "cargo"
     directory: "passkey-tpm"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/agent"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/cli"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/core"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/provider-dbus"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/testkit"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/tpm"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/transport-uhid"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/tray"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/uv"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/uvd"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/crates/wire"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/fuzz"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "cargo"
     directory: "passkey-tpm/xtask"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "pip"
     directory: "passkey-tpm/docs"
     schedule:
-      interval: "daily"
+      interval: "weekly"
     open-pull-requests-limit: 5
