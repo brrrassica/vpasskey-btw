@@ -464,7 +464,7 @@ fi
 # here means the install is not trustworthy.
 for dest in "${STAGED_FILES[@]}"; do
 	[[ -f "$dest" ]] || die "expected file was not installed: $dest"
-	[[ "$(stat -c '%u:%g' "$dest")" == "0:0" ]] || die "$dest is not root-owned"
+	[[ "$(stat -Lc '%u:%g' "$dest")" == "0:0" ]] || die "$dest is not root-owned"
 done
 
 if command -v setfacl >/dev/null 2>&1; then
@@ -525,7 +525,7 @@ if command -v setfacl >/dev/null 2>&1; then
 	sudo setfacl -b -- "$INSTALL_STAMP"
 fi
 [[ -f "$INSTALL_STAMP" ]] || die "install state stamp was not written: $INSTALL_STAMP"
-if [[ "$(sudo stat -c '%u:%g' "$INSTALL_STAMP")" != "0:0" ]]; then
+if [[ "$(sudo stat -Lc '%u:%g' "$INSTALL_STAMP")" != "0:0" ]]; then
 	die "$INSTALL_STAMP is not owned by root:root; refusing to continue"
 fi
 if command -v getfacl >/dev/null 2>&1 \
