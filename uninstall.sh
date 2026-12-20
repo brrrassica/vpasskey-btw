@@ -172,6 +172,9 @@ if (( FORCE )); then
 else
 	log "Reloading daemons"
 	sudo systemctl daemon-reload
+	# The user unit file was removed above; reload the invoking user's manager
+	# too, or it keeps listing the deleted unit until the next login.
+	systemctl --user daemon-reload 2>/dev/null || true
 	sudo udevadm control --reload-rules
 	sudo systemctl reload dbus.service 2>/dev/null || true
 fi

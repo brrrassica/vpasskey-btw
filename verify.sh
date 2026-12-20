@@ -90,7 +90,9 @@ if [[ "${1:-}" == "--bio" ]]; then
 	# mixture of two builds.
 	driver="$ROOT/passkey-tpm/scripts/e2e-fido2.sh"
 	[[ -x "$driver" ]] || { echo "error: missing $driver; run ./install.sh first" >&2; exit 1; }
-	checkout_version="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$ROOT/passkey-tpm/Cargo.toml" | head -n 1)"
+	# || true: with set -euo pipefail a missing/corrupt checkout would abort
+	# here before the -n guard below can print the real diagnostic.
+	checkout_version="$(sed -n 's/^version = "\(.*\)"$/\1/p' "$ROOT/passkey-tpm/Cargo.toml" | head -n 1 || true)"
 	installed_version="$(/usr/bin/passkey-tpm version 2>/dev/null | awk '{print $2}' || true)"
 	if [[ -n "$checkout_version" && "$installed_version" != "$checkout_version" ]]; then
 		echo "error: installed passkey-tpm is ${installed_version:-missing}; checkout is $checkout_version" >&2
