@@ -230,6 +230,10 @@ capture_trace() {
 
 	printf 'Start your passkey operation now; capture runs for %ss...\n' "$TRACE_SECONDS" >&2
 	WORK_DIR=$(mktemp -d) || die "mktemp failed; cannot capture trace"
+	# Re-arm the cleanup trap here: with --output, main runs in a pipeline
+	# subshell that does not inherit the script-level EXIT trap, and this is
+	# the only place WORK_DIR is ever set.
+	trap '[[ -n "$WORK_DIR" ]] && rm -rf "$WORK_DIR"' EXIT
 	local pids=() pid
 	timeout "$TRACE_SECONDS" journalctl --user -u passkey-tpm-agent -f -n 0 --no-pager \
 		> "$WORK_DIR/agent.log" 2>&1 &
