@@ -17,6 +17,9 @@ work.
   symlinks the same way as the `[[ -f ]]` guards, so they validate the
   installed target file and the `install-state` stamp rather than the link
   itself (#60, #67).
+- `scripts/check-install-targets.sh` now follows symlinks with `stat -L` in
+  snapshot/compare and check modes, so shared-directory snapshots and trust
+  checks describe the target directory rather than the link inode (#61, #66).
 - `uninstall.sh --dry-run` now prints the complete removal set, including
   `/usr/share/doc/passkey-tpm` and `/usr/share/licenses/passkey-tpm`. The
   preview and the real removal share one set of arrays, so they cannot drift
