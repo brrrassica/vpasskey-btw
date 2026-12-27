@@ -13,6 +13,10 @@ work.
 
 ### Fixed
 
+- `install.sh`'s post-install ownership checks now use `stat -L` to follow
+  symlinks the same way as the `[[ -f ]]` guards, so they validate the
+  installed target file and the `install-state` stamp rather than the link
+  itself (#60, #67).
 - `uninstall.sh --dry-run` now prints the complete removal set, including
   `/usr/share/doc/passkey-tpm` and `/usr/share/licenses/passkey-tpm`. The
   preview and the real removal share one set of arrays, so they cannot drift

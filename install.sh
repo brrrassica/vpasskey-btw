@@ -462,7 +462,7 @@ fi
 # here means the install is not trustworthy.
 for dest in "${STAGED_FILES[@]}"; do
 	[[ -f "$dest" ]] || die "expected file was not installed: $dest"
-	[[ "$(stat -c '%u:%g' "$dest")" == "0:0" ]] || die "$dest is not root-owned"
+	[[ "$(stat -Lc '%u:%g' "$dest")" == "0:0" ]] || die "$dest is not root-owned"
 done
 
 if command -v setfacl >/dev/null 2>&1; then
@@ -520,7 +520,7 @@ sudo chmod 0644 "$INSTALL_STAMP"
 # above (so a failed install leaves no stamp for the retry fast path), so apply
 # the same rules here: it must exist, be root-owned, and carry no named ACL.
 [[ -f "$INSTALL_STAMP" ]] || die "expected install stamp was not written: $INSTALL_STAMP"
-[[ "$(stat -c '%u:%g' "$INSTALL_STAMP")" == "0:0" ]] || die "$INSTALL_STAMP is not root-owned"
+[[ "$(stat -Lc '%u:%g' "$INSTALL_STAMP")" == "0:0" ]] || die "$INSTALL_STAMP is not root-owned"
 if command -v setfacl >/dev/null 2>&1; then
 	sudo setfacl -b -- "$INSTALL_STAMP"
 fi
