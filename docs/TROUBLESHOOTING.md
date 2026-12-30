@@ -1,7 +1,7 @@
 # Troubleshooting
 
 For per-site status, see [COMPATIBILITY.md](COMPATIBILITY.md). Run the built-in
-checks first — they answer most questions:
+checks first; they answer most questions:
 
 ```sh
 ./verify.sh          # services, device, TPM, fingerprint enrolment
@@ -98,7 +98,7 @@ The system service `passkey-tpm-uvd` starts on demand and does not need enabling
 
 ## "TPM not available" / permission errors for `passkey-tpm`
 
-That is expected when you run `passkey-tpm` as your normal user — only the
+That is expected when you run `passkey-tpm` as your normal user: only the
 background service is meant to touch the TPM. Run `sudo passkey-tpm info` to see
 the TPM, and trust `./verify.sh` for the user-facing view.
 
@@ -209,8 +209,8 @@ The broker side needs passwordless `sudo`; without it the report records only
 the agent side and says so. To sanitize an existing capture, use
 `--redact FILE`.
 
-For a repeatable real-site record — options skeleton, redacted doctor output,
-and journal trace — use the capture kit:
+For a repeatable real-site record (options skeleton, redacted doctor output,
+and journal trace), use the capture kit:
 
 ```sh
 ./scripts/capture-webauthn-site.sh --site cloudflare --flow authenticate

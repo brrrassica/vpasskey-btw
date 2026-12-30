@@ -26,7 +26,7 @@
   enablement is optional but recommended; without it the first passkey
   request pays the cold-start cost).
 - Note: `passkey-doctor.sh` reports `fprintd not found` unless the
-  `fprintd-*` CLIs are on PATH — on this machine they live in
+  `fprintd-*` CLIs are on PATH; on this machine they live in
   `/usr/local/bin` (symlinked into `/usr/bin`, see the fprintd repo's
   lock-screen notes).
 

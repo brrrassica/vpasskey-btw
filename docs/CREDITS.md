@@ -1,12 +1,12 @@
 # Credits and attributions
 
 `vpasskey-btw` is a thin, friendly wrapper: an installer, documentation, and a
-test harness. The hard part — the actual FIDO2/WebAuthn authenticator — is other
+test harness. The hard part, the actual FIDO2/WebAuthn authenticator, is other
 people's excellent work. Please support and star the upstream projects.
 
 ## The authenticator
 
-**[passkey-tpm](https://github.com/brrrassica/passkey-tpm)** — this project's
+**[passkey-tpm](https://github.com/brrrassica/passkey-tpm)**: this project's
 upstream is the `brrrassica` fork, an *intentionally separate* continuation of
 the original **[dangerousplay/passkey-tpm](https://github.com/dangerousplay/passkey-tpm)**
 by **Davi Henrique ([@dangerousplay](https://github.com/dangerousplay))**.
@@ -55,9 +55,9 @@ terms because they modify upstream code.
 The "virtual FIDO2 key over `/dev/uhid`" approach comes from:
 
 - **[psanford/tpm-fido](https://github.com/psanford/tpm-fido)** by Peter
-  Sanford — the original TPM-backed FIDO token for Linux.
+  Sanford, the original TPM-backed FIDO token for Linux.
 - **[mc256/tpm-fido2-thinkpad-linux](https://github.com/mc256/tpm-fido2-thinkpad-linux)**
-  by mc256 — the ThinkPad-focused fingerprint/TPM variant that inspired the
+  by mc256, the ThinkPad-focused fingerprint/TPM variant that inspired the
   fingerprint user-verification flow.
 
 Related prior art worth knowing:

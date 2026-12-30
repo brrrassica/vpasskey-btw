@@ -71,12 +71,12 @@ google-chrome-stable http://localhost:8765/browser-test.html
 - Click **Authenticate**, touch again.
 - The black box should print `OK`.
 
-`localhost` is required — WebAuthn refuses IP-address origins such as
+`localhost` is required: WebAuthn refuses IP-address origins such as
 `127.0.0.1`.
 
-For the larger compatibility matrix — attachment modes, resident keys, user
+For the larger compatibility matrix (attachment modes, resident keys, user
 verification variants, allow/exclude lists, `credProtect`, cancellation,
-concurrent requests, and retry — run:
+concurrent requests, and retry), run:
 
 ```sh
 ./verify.sh --compat

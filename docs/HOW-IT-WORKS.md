@@ -5,7 +5,7 @@
 A passkey has two halves:
 
 1. **A credential manager** that stores your keys.
-2. A way to **verify it's really you** — usually a system "platform
+2. A way to **verify it's really you**, usually a system "platform
    authenticator" such as Touch ID (macOS), Windows Hello (Windows) or the
    screen-lock biometric (Android/iOS).
 
@@ -84,7 +84,7 @@ small services:
 - **Fail closed.** If the fingerprint sensor, the notification service or the
   session check is unavailable, the request is denied rather than falling back
   to something weaker.
-- **No fingerprint data is stored** — only the yes/no result from `fprintd`
+- **No fingerprint data is stored**: only the yes/no result from `fprintd`
   matters to this system.
 
 ## Honest limitations
